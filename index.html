@@ -35,7 +35,7 @@
   html{-webkit-text-size-adjust:100%}
   body{background:#F6F3EC;color:#26221E;font-family:Outfit,sans-serif;-webkit-font-smoothing:antialiased}
   /* barre de service : même papier que la page, un filet pour seule limite */
-  html body nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb.nav-scrolled{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 20px;background:#F6F3EC!important;border-bottom:.5px solid rgba(38,34,30,.34)}
+  html body nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb.nav-scrolled{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:flex-end;height:40px;padding:0 20px;background:#F6F3EC!important;border-bottom:.5px solid rgba(38,34,30,.34)}
   nav.tb a,nav.tb button{font:400 10px Outfit,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#62584E!important;text-decoration:none;background:none;border:0;cursor:pointer}
   nav.tb a:hover,nav.tb button:hover{color:#A12C1C!important}
   nav.tb .tb-l{display:flex;gap:2px;margin-right:-6px}
@@ -48,7 +48,6 @@
 </head>
 <body>
 <nav class="glass-nav tb" aria-label="The Art of Adornment">
-  <a href="https://difiorini.com" target="_blank" rel="noopener">Di Fiorini</a>
   <span class="tb-l" role="group" aria-label="Language">
     <button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button>
   </span>
