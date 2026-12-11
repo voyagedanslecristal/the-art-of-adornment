@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art of Adornment</title>
+<meta name="description" content="The Art of Adornment. Thoughts on the first of the arts and the luxury market: essays on jewellery, gems, heritage, Maisons and markets, in English, French, Italian and Chinese.">
+<meta property="og:title" content="The Art of Adornment">
+<meta property="og:description" content="Thoughts on the first of the arts and the luxury market.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="canonical" id="canon" href="https://difiorini.com/the-art-of-adornment">
+<script>
+  /* adresse d'un essai ouverte directement : 404.html la transmet ici, elle est rétablie avant l'affichage */
+  (function () {
+    var R = '/the-art-of-adornment', m = location.search.match(/[?&]p=([^&]*)/);
+    if (!m) return;
+    var p = ''; try { p = decodeURIComponent(m[1]); } catch (e) {}
+    history.replaceState(null, '', /^\/[a-z0-9-]{1,80}$/.test(p) ? R + p : R + '/');
+  })();
+</script>
+<style>
+  @font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(outfit-latin-300-normal.woff2) format('woff2')}
+  @font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(outfit-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(outfit-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(outfit-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(eb-garamond-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(eb-garamond-latin-400-italic.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(eb-garamond-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(eb-garamond-latin-500-italic.woff2) format('woff2')}
+  @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(libre-caslon-text-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url(libre-caslon-text-latin-700-normal.woff2) format('woff2')}
+  @font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(libre-caslon-display-latin-400-normal.woff2) format('woff2')}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:#F6F3EC;color:#26221E;font-family:Outfit,sans-serif;-webkit-font-smoothing:antialiased}
+  /* barre de service : même papier que la page, un filet pour seule limite */
+  html body nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb,html body.pv-on:not(.mm-open) nav.glass-nav.tb.nav-scrolled{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 20px;background:#F6F3EC!important;border-bottom:.5px solid rgba(38,34,30,.34)}
+  nav.tb a,nav.tb button{font:400 10px Outfit,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#62584E!important;text-decoration:none;background:none;border:0;cursor:pointer}
+  nav.tb a:hover,nav.tb button:hover{color:#A12C1C!important}
+  nav.tb .tb-l{display:flex;gap:2px;margin-right:-6px}
+  nav.tb button{padding:12px 6px}
+  nav.tb button.on{font-weight:600;color:#26221E!important}
+  nav.tb a:focus-visible,nav.tb button:focus-visible{outline:1px solid #A12C1C;outline-offset:2px}
+  @media (max-width:560px){html body nav.glass-nav.tb{padding:0 14px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="glass-nav tb" aria-label="The Art of Adornment">
+  <a href="https://difiorini.com" target="_blank" rel="noopener">Di Fiorini</a>
+  <span class="tb-l" role="group" aria-label="Language">
+    <button type="button" data-l="en">en</button><button type="button" data-l="fr">fr</button><button type="button" data-l="it">it</button><button type="button" data-l="zh">中文</button>
+  </span>
+</nav>
+<div id="host"></div>
+<noscript><p style="padding:80px 24px;font:18px Georgia,serif">The Art of Adornment. Thoughts on the first of the arts and the luxury market. This review needs JavaScript to be read.</p></noscript>
+<script src="perspectives.js"></script>
+<script>
+  (function () {
+    var R = '/the-art-of-adornment', host = document.getElementById('host'), P = window.DFPerspectives, lang = '';
+    try { var k = localStorage.getItem('taoa-lang'); if (k && /^(en|fr|it|zh)$/.test(k)) lang = k; } catch (e) {}
+    if (!lang) { var n = (navigator.language || 'en').slice(0, 2).toLowerCase(); lang = /^(fr|it|zh)$/.test(n) ? n : 'en'; }
+    var btns = [].slice.call(document.querySelectorAll('.tb-l button'));
+    function mark() { btns.forEach(function (b) { b.className = b.getAttribute('data-l') === lang ? 'on' : ''; }); document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; }
+    mark();
+    /* design retenu : Grand format, titres en Caslon de texte, ordre « Têtes », intitulés en étiquette, Opinion défilant sur téléphone */
+    P.mount(host, { lang: lang, order: '3', heads: 'ib', opinion: '1', base: R + '/', site: 'https://difiorini.com' });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        lang = b.getAttribute('data-l'); mark(); P.setLang(lang);
+        try { localStorage.setItem('taoa-lang', lang); } catch (e) {}
+      });
+    });
+    /* les essais paraissent aussi sur difiorini.com, qui en reste l'adresse de référence pour les moteurs de recherche */
+    var c = document.getElementById('canon'), t = document.querySelector('title');
+    function canon() { var m = location.pathname.match(/^\/the-art-of-adornment\/([a-z0-9-]+)\/?$/); c.href = 'https://difiorini.com/the-art-of-adornment' + (m ? '/' + m[1] : ''); }
+    canon(); if (window.MutationObserver) new MutationObserver(canon).observe(t, { childList: true, characterData: true, subtree: true });
+  })();
+</script>
+</body>
+</html>
