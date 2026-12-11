@@ -63,8 +63,12 @@
     var btns = [].slice.call(document.querySelectorAll('.tb-l button'));
     function mark() { btns.forEach(function (b) { b.className = b.getAttribute('data-l') === lang ? 'on' : ''; }); document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang; }
     mark();
-    /* design retenu : Grand format, titres en Caslon de texte, ordre « Têtes », intitulés en étiquette, Opinion défilant sur téléphone */
-    P.mount(host, { lang: lang, order: '3', heads: 'ib', opinion: '1', base: R + '/', site: 'https://difiorini.com' });
+    /* design retenu : Grand format, titres en Caslon de texte, ordre « Têtes » et Opinion défilant sur téléphone */
+    /* intitulés de rubrique : noirs à double filet sur ordinateur, en étiquette sur téléphone */
+    var mq = window.matchMedia('(max-width:560px)');
+    P.mount(host, { lang: lang, order: '3', heads: mq.matches ? 'ib' : '', opinion: '1', base: R + '/', site: 'https://difiorini.com' });
+    var swap = function () { P.setHeads(mq.matches ? 'ib' : ''); };
+    if (mq.addEventListener) mq.addEventListener('change', swap); else if (mq.addListener) mq.addListener(swap);
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         lang = b.getAttribute('data-l'); mark(); P.setLang(lang);
