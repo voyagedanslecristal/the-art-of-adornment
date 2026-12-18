@@ -1,0 +1,51 @@
+name: adornment.art
+# La revue se modifie dans le dépôt difiorini (dossier the-art-of-adornment).
+# Ce travail la recopie ici, sur adornment.art, dès qu'elle a changé.
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.mise.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire la revue
+        id: lire
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/voyagedanslecristal/difiorini.git /tmp/dif
+          git -C /tmp/dif sparse-checkout set the-art-of-adornment
+          v=$(git -C /tmp/dif rev-parse HEAD:the-art-of-adornment)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = schedule ] && [ "$v" = "$(cat version.txt 2>/dev/null)" ]; then echo "neuf=non" >> "$GITHUB_OUTPUT"; else echo "neuf=oui" >> "$GITHUB_OUTPUT"; fi
+      - name: Préparer le site
+        if: steps.lire.outputs.neuf == 'oui'
+        run: bash preparer.sh /tmp/dif/the-art-of-adornment /tmp/site
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.lire.outputs.neuf == 'oui'
+        with:
+          path: /tmp/site
+      - uses: actions/deploy-pages@v4
+        id: mise
+        if: steps.lire.outputs.neuf == 'oui'
+      - name: Retenir la version en ligne
+        # un enregistrement au moins tous les quarante jours garde la mise à jour automatique active
+        run: |
+          age=$(( ( $(date +%s) - $(git log -1 --format=%ct) ) / 86400 ))
+          if [ "${{ steps.lire.outputs.version }}" != "$(cat version.txt 2>/dev/null)" ] || [ "$age" -gt 40 ]; then
+            echo "${{ steps.lire.outputs.version }}" > version.txt
+            git config user.name "adornment.art"; git config user.email "actions@github.com"
+            git add version.txt; git commit --allow-empty -qm "adornment.art : revue à jour"; git push -q
+          fi
