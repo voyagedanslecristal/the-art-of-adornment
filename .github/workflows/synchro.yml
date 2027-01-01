@@ -1,9 +1,9 @@
 name: adornment.art
 # La revue se modifie dans le dépôt difiorini (dossier the-art-of-adornment).
-# Ce travail la recopie ici, sur adornment.art, dès qu'elle a changé.
+# Là-bas elle est chiffrée, puis publiée sous difiorini.com/revue/ ; ce travail la recopie ici telle quelle.
 on:
   schedule:
-    - cron: '7,27,47 * * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,35 +11,42 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   publier:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.mise.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Lire la revue
+      - name: Lire la version
         id: lire
         run: |
-          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/voyagedanslecristal/difiorini.git /tmp/dif
-          git -C /tmp/dif sparse-checkout set the-art-of-adornment
-          v=$(git -C /tmp/dif rev-parse HEAD:the-art-of-adornment)
+          v=$(curl -fsS --retry 3 "https://difiorini.com/revue/version.txt?$(date +%s)")
+          echo "$v" | grep -qE '^[0-9a-f]{40}-[0-9a-f]{12}$'
           echo "version=$v" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = schedule ] && [ "$v" = "$(cat version.txt 2>/dev/null)" ]; then echo "neuf=non" >> "$GITHUB_OUTPUT"; else echo "neuf=oui" >> "$GITHUB_OUTPUT"; fi
-      - name: Préparer le site
+      - name: Recopier la revue chiffrée
         if: steps.lire.outputs.neuf == 'oui'
-        run: bash preparer.sh /tmp/dif/the-art-of-adornment /tmp/site
+        run: bash recuperer.sh /tmp/site
       - uses: actions/upload-pages-artifact@v3
+        id: paquet
         if: steps.lire.outputs.neuf == 'oui'
         with:
           path: /tmp/site
       - uses: actions/deploy-pages@v4
         id: mise
         if: steps.lire.outputs.neuf == 'oui'
+      - name: Jeter le paquet
+        if: always() && steps.paquet.outputs.artifact_id
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ steps.paquet.outputs.artifact_id }}"
       - name: Retenir la version en ligne
         # un enregistrement au moins tous les quarante jours garde la mise à jour automatique active
         run: |
